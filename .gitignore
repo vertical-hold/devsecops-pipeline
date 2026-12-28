@@ -1,0 +1,33 @@
+# --- AWS keys and credentials ---
+.aws/
+credentials
+*accessKeys*.csv
+*credentials*.csv
+*.pem
+*.key
+
+# --- Environment files (often hold secrets) ---
+.env
+.env.*
+
+# --- Terraform state and private values ---
+state/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+*.tfplan
+tfplan
+.terraform/
+crash.log
+crash.*.log
+
+# --- Python leftovers ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# --- Computer clutter ---
+.DS_Store
+Thumbs.db
