@@ -55,8 +55,16 @@ jobs:
         with:
           persist-credentials: false
 
+      # The pass/fail check. It skips the "insecure" folder, which is bad on purpose.
       - name: Scan the Dockerfile and Terraform for misconfigurations
         run: |
           docker run --rm -v "$PWD:/src:ro" \
             ghcr.io/aquasecurity/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 \
-            config --severity HIGH,CRITICAL --exit-code 1 /src
+            config --severity HIGH,CRITICAL --exit-code 1 --skip-dirs insecure /src
+
+      # Report only: exit code 0 means this step shows problems but never fails.
+      - name: Show the problems in the insecure example (report only)
+        run: |
+          docker run --rm -v "$PWD:/src:ro" \
+            ghcr.io/aquasecurity/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 \
+            config --severity HIGH,CRITICAL --exit-code 0 /src/insecure
